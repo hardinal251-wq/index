@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Gerak Non-Lokomotor Kelas X SMA</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #0f172a;
+            color: #f8fafc;
+            overflow: hidden; /* Menjaga rasio agar fit screen */
+        }
+        .font-header {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4f46e5;
+            border-radius: 4px;
+        }
+        /* Glassmorphism utility */
+        .glass {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-active {
+            background: rgba(79, 70, 229, 0.2);
+            border-color: rgba(99, 102, 241, 0.5);
+        }
+        /* Aspect Ratio Container 16:9 constraint */
+        .canvas-16-9 {
+            aspect-ratio: 16 / 9;
+            width: 100%;
+            max-width: 1280px;
+            max-height: 720px;
+        }
+        /* Animations */
+        @keyframes pulse-soft {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.02); }
+        }
+        .animate-pulse-soft {
+            animation: pulse-soft 3s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="h-screen w-screen flex items-center justify-center p-2 sm:p-4 bg-radial-gradient">
+    
+    <!-- Background Glow Effect -->
+    <div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] rounded-full bg-indigo-900/30 blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] rounded-full bg-emerald-900/20 blur-[120px] pointer-events-none"></div>
+
+    <!-- MAIN CONTAINER (16:9 Presentation Frame) -->
+    <div class="canvas-16-9 glass rounded-3xl overflow-hidden shadow-2xl relative flex flex-col justify-between border border-slate-700/50">
+        
+        <!-- HEADER BAR -->
+        <header class="h-16 border-b border-slate-800 px-6 flex items-center justify-between bg-slate-950/60 z-10">
+            <div class="flex items-center gap-3">
+                <div class="bg-gradient-to-tr from-indigo-500 to-violet-600 p-2 rounded-xl text-white shadow-lg shadow-indigo-500/20">
+                    <i class="fa-solid fa-person-running text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-sm font-bold font-header tracking-wider bg-gradient-to-r from-white via-slate-200 to-indigo-300 bg-clip-text text-transparent">GERAK NON-LOKOMOTOR</h1>
+                    <p class="text-[10px] text-slate-400 font-semibold tracking-wide">Fase E / Kelas X SMA • PJOK</p>
+                </div>
+            </div>
+
+            <!-- Centered Navigation Tabs (Internal Switch-case) -->
+            <nav class="hidden md:flex items-center gap-1 bg-slate-900/80 p-1 rounded-xl border border-slate-800">
+                <button onclick="switchTab('beranda')" id="btn-beranda" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-lg transition-all duration-300 text-white glass-active">
+                    <i class="fa-solid fa-house mr-1.5"></i> Beranda
+                </button>
+                <button onclick="switchTab('materi')" id="btn-materi" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-book-open mr-1.5"></i> Materi
+                </button>
+                <button onclick="switchTab('visual3d')" id="btn-visual3d" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-cube mr-1.5"></i> Model 3D Assemblr
+                </button>
+                <button onclick="switchTab('virtualgym')" id="btn-virtualgym" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-dumbbell mr-1.5"></i> Virtual Gym
+                </button>
+                <button onclick="switchTab('kuis')" id="btn-kuis" class="tab-btn px-4 py-1.5 text-xs font-semibold rounded-lg transition-all duration-300 text-slate-400 hover:text-white">
+                    <i class="fa-solid fa-gamepad mr-1.5"></i> Kuis Interaktif
+                </button>
+            </nav>
+
+            <!-- Profil Penyusun -->
+            <div class="flex items-center gap-3 bg-slate-900/60 py-1.5 px-3 rounded-xl border border-slate-800">
+                <div class="text-right">
+                    <p class="text-[10px] text-indigo-400 font-bold leading-3">Penyusun</p>
+                    <p class="text-xs font-semibold text-white">Hardinal, S.Pd</p>
+                </div>
+                <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400 text-xs font-bold" title="SMAN 1 Kalukku">
+                    S1K
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN BODY CONTENT AREA -->
+        <main class="flex-1 overflow-hidden relative bg-slate-950/20">
+
+            <!-- TAB 1: BERANDA -->
+            <section id="tab-beranda" class="tab-content h-full p-8 flex items-center justify-between">
+                <div class="w-1/2 space-y-5">
+                    <div class="inline-flex items-center gap-2 bg-indigo-500/10 border border-indigo-500/30 px-3 py-1 rounded-full text-xs text-indigo-300 font-medium">
+                        <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span> PJOK Kelas X • Kurikulum Merdeka
+                    </div>
+                    <h2 class="text-4xl font-extrabold font-header leading-tight text-white">
+                        Eksplorasi Pembelajaran <br>
+                        <span class="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">Gerak Non-Lokomotor</span>
+                    </h2>
+                    <p class="text-sm text-slate-300 leading-relaxed max-w-md">
+                        Selamat datang di media pembelajaran interaktif PJOK Fase E. Pelajari konsep, bentuk, dan analisis biomekanika gerakan tubuh tanpa berpindah tempat secara menyenangkan, dilengkapi visualisasi model 3D Assemblr!
+                    </p>
+                    <div class="flex gap-4 pt-2">
+                        <button onclick="switchTab('materi')" class="px-6 py-3 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold tracking-wide shadow-lg shadow-indigo-600/30 transition-all transform hover:-translate-y-0.5">
+                            Mulai Belajar <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                        <button onclick="switchTab('visual3d')" class="px-6 py-3 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold tracking-wide transition-all border border-slate-700">
+                            <i class="fa-solid fa-cube mr-2"></i> Eksplorasi 3D
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ilustrasi / Hero visual -->
+                <div class="w-1/2 h-full flex items-center justify-center relative">
+                    <div class="w-72 h-72 rounded-full bg-indigo-600/10 absolute blur-3xl"></div>
+                    <div class="relative glass rounded-2xl p-6 border border-slate-700/60 w-80 text-center space-y-4 shadow-2xl animate-pulse-soft">
+                        <div class="w-20 h-20 bg-gradient-to-tr from-indigo-500 to-violet-600 rounded-full mx-auto flex items-center justify-center text-3xl shadow-lg shadow-indigo-500/20">
+                            🧘‍♂️
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-bold font-header text-white">Apa itu Non-Lokomotor?</h3>
+                            <p class="text-xs text-slate-400 mt-2 leading-relaxed">
+                                Gerakan yang dilakukan di tempat tanpa adanya perpindahan posisi tubuh dari satu titik ke titik lainnya.
+                            </p>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-2">
+                            <span class="text-[10px] bg-slate-800 py-1.5 px-2 rounded-lg text-indigo-300 font-semibold border border-indigo-500/20">Meregang</span>
+                            <span class="text-[10px] bg-slate-800 py-1.5 px-2 rounded-lg text-emerald-300 font-semibold border border-emerald-500/20">Memutar</span>
+                            <span class="text-[10px] bg-slate-800 py-1.5 px-2 rounded-lg text-amber-300 font-semibold border border-amber-500/20">Menekuk</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 2: MATERI -->
+            <section id="tab-materi" class="tab-content h-full p-6 hidden flex flex-col justify-between">
+                <div class="flex-1 grid grid-cols-12 gap-5 overflow-hidden">
+                    <!-- Left Sidebar - Sub Materi Menu -->
+                    <div class="col-span-4 flex flex-col gap-2 overflow-y-auto pr-2">
+                        <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2 px-1">Daftar Bahasan</h3>
+                        
+                        <button onclick="showSubMateri('def')" id="sub-def" class="sub-materi-btn text-left p-3 rounded-xl transition-all glass-active border border-slate-800">
+                            <p class="text-xs font-bold text-white">1. Definisi & Konsep Dasar</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Mengapa gerak non-lokomotor penting dalam olahraga?</p>
+                        </button>
+
+                        <button onclick="showSubMateri('jenis')" id="sub-jenis" class="sub-materi-btn text-left p-3 rounded-xl transition-all hover:bg-slate-900 border border-slate-800">
+                            <p class="text-xs font-bold text-white">2. Jenis-Jenis Gerakan</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Membungkuk, memutar, mengayun, menekuk.</p>
+                        </button>
+
+                        <button onclick="showSubMateri('manfaat')" id="sub-manfaat" class="sub-materi-btn text-left p-3 rounded-xl transition-all hover:bg-slate-900 border border-slate-800">
+                            <p class="text-xs font-bold text-white">3. Manfaat Biomekanika</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Keseimbangan dinamis dan pencegahan cedera.</p>
+                        </button>
+
+                        <button onclick="showSubMateri('penerapan')" id="sub-penerapan" class="sub-materi-btn text-left p-3 rounded-xl transition-all hover:bg-slate-900 border border-slate-800">
+                            <p class="text-xs font-bold text-white">4. Penerapan Aktivitas</p>
+                            <p class="text-[10px] text-slate-400 mt-1">Implementasi pada senam, atletik, dan bela diri.</p>
+                        </button>
+                    </div>
+
+                    <!-- Right - Detail Deskripsi Materi -->
+                    <div class="col-span-8 glass rounded-2xl p-5 overflow-y-auto flex flex-col justify-between border border-slate-800">
+                        <!-- Sub-Materi 1: Definisi -->
+                        <div id="content-def" class="materi-detail-content space-y-4">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-indigo-600/20 p-2.5 rounded-lg text-indigo-400"><i class="fa-solid fa-book"></i></div>
+                                <h4 class="text-lg font-bold font-header text-white">Definisi & Konsep Dasar</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Gerak non-lokomotor adalah jenis keterampilan motorik dasar di mana aktivitas fisik dilakukan tanpa memindahkan tubuh dari satu tempat ke tempat lain. Gerakan ini menekankan pada stabilitas, keseimbangan tubuh, dan kontrol postur.
+                            </p>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Pada Fase E (Kelas X), siswa dituntut untuk tidak hanya mampu mempraktikkan, melainkan juga menganalisis efektivitas gerak non-lokomotor guna mengoptimalkan efisiensi energi serta meminimalkan risiko cedera fisik saat melakukan olahraga maupun aktivitas sehari-hari.
+                            </p>
+                            <div class="bg-indigo-950/40 p-3 rounded-xl border border-indigo-500/20">
+                                <h5 class="text-xs font-bold text-indigo-300 mb-1">💡 Karakteristik Utama</h5>
+                                <ul class="list-disc pl-5 text-[11px] text-slate-400 space-y-1">
+                                    <li>Poros rotasi gerakan berpusat pada sendi tertentu.</li>
+                                    <li>Memerlukan kontraksi otot postural (core muscle) untuk menjaga stabilitas.</li>
+                                    <li>Merupakan pondasi penting sebelum melakukan gerak manipulatif kompleks.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 2: Jenis -->
+                        <div id="content-jenis" class="materi-detail-content space-y-4 hidden">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-emerald-600/20 p-2.5 rounded-lg text-emerald-400"><i class="fa-solid fa-shapes"></i></div>
+                                <h4 class="text-lg font-bold font-header text-white">Jenis-Jenis Gerakan Non-Lokomotor</h4>
+                            </div>
+                            <div class="grid grid-cols-2 gap-3">
+                                <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                                    <h5 class="text-xs font-bold text-emerald-400">1. Memutar & Mengayun</h5>
+                                    <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Memutar sendi leher, bahu, atau pinggul. Berguna melenturkan sendi-sendi utama tubuh.</p>
+                                </div>
+                                <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                                    <h5 class="text-xs font-bold text-emerald-400">2. Menekuk & Meregang</h5>
+                                    <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Gerakan merapatkan dua ruas tulang atau meregangkan persendian secara optimal guna meningkatkan kelenturan.</p>
+                                </div>
+                                <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                                    <h5 class="text-xs font-bold text-emerald-400">3. Menarik & Mendorong</h5>
+                                    <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Aktivitas mengerahkan gaya terhadap objek eksternal tanpa berpindah pijakan kaki.</p>
+                                </div>
+                                <div class="bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                                    <h5 class="text-xs font-bold text-emerald-400">4. Menyeimbangkan (Statik)</h5>
+                                    <p class="text-[11px] text-slate-300 mt-1 leading-relaxed">Menjaga titik berat tubuh tetap konstan saat berdiri satu kaki atau sikap lilin.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 3: Manfaat -->
+                        <div id="content-manfaat" class="materi-detail-content space-y-4 hidden">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-amber-600/20 p-2.5 rounded-lg text-amber-400"><i class="fa-solid fa-heart-pulse"></i></div>
+                                <h4 class="text-lg font-bold font-header text-white">Analisis Biomekanika & Manfaat</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Dari sudut pandang kinesiologi dan biomekanika olahraga, penguasaan gerak non-lokomotor berkontribusi langsung pada efisiensi gerak manusia.
+                            </p>
+                            <div class="space-y-2">
+                                <div class="flex gap-2 items-start">
+                                    <span class="text-amber-400 text-xs mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                                    <p class="text-xs text-slate-300"><strong>Peningkatan Fleksibilitas:</strong> Sendi yang sering dilatih menekuk dan meregang akan memiliki rentang gerak (Range of Motion - ROM) yang lebih luas.</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="text-amber-400 text-xs mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                                    <p class="text-xs text-slate-300"><strong>Penguatan Otot Inti (Core Muscle):</strong> Gerakan statis melatih otot perut, punggung, dan panggul untuk mempertahankan stabilitas tubuh.</p>
+                                </div>
+                                <div class="flex gap-2 items-start">
+                                    <span class="text-amber-400 text-xs mt-0.5"><i class="fa-solid fa-circle-check"></i></span>
+                                    <p class="text-xs text-slate-300"><strong>Koordinasi Kinestetik:</strong> Otak belajar memetakan posisi tubuh di dalam ruang spasial secara lebih akurat.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Sub-Materi 4: Penerapan -->
+                        <div id="content-penerapan" class="materi-detail-content space-y-4 hidden">
+                            <div class="flex items-center gap-3">
+                                <div class="bg-purple-600/20 p-2.5 rounded-lg text-purple-400"><i class="fa-solid fa-child-combatant"></i></div>
+                                <h4 class="text-lg font-bold font-header text-white">Penerapan pada Cabang Olahraga</h4>
+                            </div>
+                            <p class="text-xs text-slate-300 leading-relaxed">
+                                Hampir seluruh cabang olahraga prestasi maupun kebugaran mengandalkan gerakan non-lokomotor sebagai fondasi utama gerak teknik tinggi.
+                            </p>
+                            <div class="grid grid-cols-3 gap-3 pt-1">
+                                <div class="bg-slate-900/40 p-2.5 rounded-xl border border-slate-800 text-center">
+                                    <span class="text-xl">🧘</span>
+                                    <h6 class="text-xs font-semibold text-white mt-1">Senam & Yoga</h6>
+                                    <p class="text-[9px] text-slate-400 mt-1">Sikap lilin, mencium lutut, kayang statis.</p>
+                                </div>
+                                <div class="bg-slate-900/40 p-2.5 rounded-xl border border-slate-800 text-center">
+                                    <span class="text-xl">🥋</span>
+                                    <h6 class="text-xs font-semibold text-white mt-1">Pencak Silat</h6>
+                                    <p class="text-[9px] text-slate-400 mt-1">Sikap pasang ditempat, elakan, tangkisan.</p>
+                                </div>
+                                <div class="bg-slate-900/40 p-2.5 rounded-xl border border-slate-800 text-center">
+                                    <span class="text-xl">👟</span>
+                                    <h6 class="text-xs font-semibold text-white mt-1">Atletik</h6>
+                                    <p class="text-[9px] text-slate-400 mt-1">Ayun lengan pra-start, meregang otot statis.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="border-t border-slate-800 pt-3 flex justify-between items-center mt-3">
+                            <span class="text-[10px] text-slate-500">Materi Disusun oleh: Hardinal, S.Pd • SMAN 1 Kalukku</span>
+                            <button onclick="switchTab('visual3d')" class="text-xs text-indigo-400 font-bold hover:text-indigo-300 flex items-center gap-1">
+                                Lihat Visualisasi 3D <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 3: VISUAL 3D (ASSEMBLR EMBED INTEGRATION) -->
+            <section id="tab-visual3d" class="tab-content h-full p-4 hidden flex flex-col justify-between">
+                <div class="flex-1 grid grid-cols-12 gap-4 h-full overflow-hidden">
+                    <!-- Left Control & Info -->
+                    <div class="col-span-4 flex flex-col justify-between h-full bg-slate-950/40 p-4 rounded-2xl border border-slate-800">
+                        <div class="space-y-3">
+                            <div class="inline-flex items-center gap-1.5 bg-emerald-500/10 border border-emerald-500/30 px-2.5 py-1 rounded-full text-[10px] text-emerald-300 font-semibold">
+                                <i class="fa-solid fa-vr-cardboard"></i> INTERAKTIF 3D ASSEMBLR
+                            </div>
+                            <h3 class="text-md font-bold font-header text-white">Eksplorasi Anatomi Gerak</h3>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">
+                                Di sebelah kanan adalah ruang visualisasi 3D dari **Assemblr World**. Gunakan kursor mouse atau sentuhan tangan Anda pada layar untuk:
+                            </p>
+                            <div class="space-y-1.5 text-[11px] text-slate-400">
+                                <div class="flex gap-2"><span class="text-emerald-400">🖱️</span> Klik & seret untuk memutar objek 3D.</div>
+                                <div class="flex gap-2"><span class="text-emerald-400">📜</span> Scroll up/down untuk melakukan Zoom In/Out.</div>
+                                <div class="flex gap-2"><span class="text-emerald-400">📱</span> Cubit layar (pinch) pada ponsel/tablet.</div>
+                            </div>
+                        </div>
+
+                        <!-- Tambahan Informasi untuk Memancing Keingintahuan Siswa -->
+                        <div class="bg-indigo-950/20 p-3 rounded-xl border border-indigo-500/10">
+                            <h5 class="text-[11px] font-bold text-indigo-300 flex items-center gap-1.5">
+                                <i class="fa-solid fa-circle-info"></i> Tugas Pengamatan
+                            </h5>
+                            <p class="text-[10px] text-slate-400 mt-1">
+                                Amati bagian tubuh mana yang bertindak sebagai poros gerak statis (non-lokomotor) dalam visualisasi 3D tersebut.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Right - Assemblr iframe Container -->
+                    <div class="col-span-8 relative h-full bg-slate-950 rounded-2xl overflow-hidden border border-slate-800 shadow-inner">
+                        <!-- Loading Indicator Overlay (Siswa tahu bahwa itu sedang memuat iframe) -->
+                        <div id="assemblr-loader" class="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center gap-3 z-0 pointer-events-none transition-opacity duration-500">
+                            <div class="w-10 h-10 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin"></div>
+                            <p class="text-xs text-slate-400 font-semibold">Memuat Ruang Virtual 3D...</p>
+                        </div>
+                        
+                        <!-- Embed Assemblr Iframe dari User -->
+                        <iframe 
+                            src="https://viewer.assemblrworld.com/Embed/-69yTJwcPEPW5aq4TELa" 
+                            allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                            allowFullScreen
+                            class="w-full h-full relative z-10 border-0"
+                            onload="document.getElementById('assemblr-loader').style.opacity = '0';"
+                        ></iframe>
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 4: VIRTUAL GYM SIMULATION -->
+            <section id="tab-virtualgym" class="tab-content h-full p-6 hidden flex flex-col justify-between">
+                <div class="flex-1 grid grid-cols-12 gap-5 overflow-hidden">
+                    <!-- Left Control Simulator -->
+                    <div class="col-span-4 flex flex-col justify-between bg-slate-950/40 p-4 rounded-2xl border border-slate-800 h-full">
+                        <div class="space-y-4">
+                            <div class="inline-flex items-center gap-1.5 bg-amber-500/10 border border-amber-500/30 px-2.5 py-1 rounded-full text-[10px] text-amber-300 font-semibold">
+                                <i class="fa-solid fa-gamepad"></i> SIMULATOR INTERAKTIF
+                            </div>
+                            <h3 class="text-md font-bold font-header text-white">Lab Gerak Virtual</h3>
+                            <p class="text-[11px] text-slate-300 leading-relaxed">
+                                Pilih salah satu gerakan non-lokomotor di bawah untuk melihat animasi skematis, otot yang bekerja, serta tingkat kesulitan.
+                            </p>
+                            
+                            <!-- Gerak Selectors -->
+                            <div class="space-y-2">
+                                <button onclick="playGym('stretch')" id="gym-stretch" class="gym-btn w-full text-left p-2.5 rounded-xl transition-all border border-slate-800 bg-slate-900 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-lg">🧘</span>
+                                        <span class="text-xs font-bold text-white">Peregangan Statis</span>
+                                    </div>
+                                    <span class="text-[10px] bg-indigo-500/20 text-indigo-300 py-0.5 px-1.5 rounded-md">Otot Core</span>
+                                </button>
+
+                                <button onclick="playGym('twist')" id="gym-twist" class="gym-btn w-full text-left p-2.5 rounded-xl transition-all border border-slate-800 bg-slate-900/40 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-lg">🔄</span>
+                                        <span class="text-xs font-bold text-white">Memutar Lengan & Pinggul</span>
+                                    </div>
+                                    <span class="text-[10px] bg-emerald-500/20 text-emerald-300 py-0.5 px-1.5 rounded-md">Sendi</span>
+                                </button>
+
+                                <button onclick="playGym('balance')" id="gym-balance" class="gym-btn w-full text-left p-2.5 rounded-xl transition-all border border-slate-800 bg-slate-900/40 flex items-center justify-between">
+                                    <div class="flex items-center gap-2">
+                                        <span class="text-lg">🧍</span>
+                                        <span class="text-xs font-bold text-white">Keseimbangan Satu Kaki</span>
+                                    </div>
+                                    <span class="text-[10px] bg-amber-500/20 text-amber-300 py-0.5 px-1.5 rounded-md">Keseimbangan</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="bg-slate-900/80 p-3 rounded-xl border border-slate-800">
+                            <h5 class="text-[11px] font-bold text-slate-300">Statistik Latihan:</h5>
+                            <div class="grid grid-cols-2 gap-2 mt-2">
+                                <div>
+                                    <p class="text-[9px] text-slate-500">Estimasi Kalori</p>
+                                    <p id="gym-cal" class="text-xs font-bold text-white">12 kkal/mnt</p>
+                                </div>
+                                <div>
+                                    <p class="text-[9px] text-slate-500">Tingkat Risiko Cedera</p>
+                                    <p id="gym-risk" class="text-xs font-bold text-emerald-400">Sangat Rendah</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right - Visual Display Simulator -->
+                    <div class="col-span-8 glass rounded-2xl p-5 flex flex-col justify-between items-center border border-slate-800 relative overflow-hidden">
+                        
+                        <!-- Animasi Grafik Karakter Sederhana Menggunakan SVG & CSS -->
+                        <div class="flex-1 w-full flex items-center justify-center relative">
+                            <svg id="gym-svg" class="w-64 h-64 text-white" viewBox="0 0 200 200">
+                                <!-- Background grid -->
+                                <circle cx="100" cy="100" r="80" fill="none" stroke="rgba(79, 70, 229, 0.1)" stroke-width="2" stroke-dasharray="4" />
+                                
+                                <!-- Floor line -->
+                                <line x1="40" y1="160" x2="160" y2="160" stroke="#475569" stroke-width="4" stroke-linecap="round" />
+
+                                <!-- Human Stick Figure parts -->
+                                <!-- Spine & Hips -->
+                                <line id="bone-spine" x1="100" y1="80" x2="100" y2="120" stroke="#f1f5f9" stroke-width="6" stroke-linecap="round" />
+                                
+                                <!-- Head -->
+                                <circle id="bone-head" cx="100" cy="60" r="14" fill="#f1f5f9" />
+
+                                <!-- Arms (Right & Left) -->
+                                <line id="bone-arm-l" x1="100" y1="85" x2="70" y2="85" stroke="#6366f1" stroke-width="5" stroke-linecap="round" />
+                                <line id="bone-arm-r" x1="100" y1="85" x2="130" y2="85" stroke="#6366f1" stroke-width="5" stroke-linecap="round" />
+
+                                <!-- Legs (Right & Left) -->
+                                <line id="bone-leg-l" x1="100" y1="120" x2="85" y2="160" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                                <line id="bone-leg-r" x1="100" y1="120" x2="115" y2="160" stroke="#10b981" stroke-width="5" stroke-linecap="round" />
+                            </svg>
+
+                            <!-- Mini label inside screen -->
+                            <div class="absolute top-2 left-2 bg-slate-900/80 px-2.5 py-1 rounded-lg border border-slate-800">
+                                <span class="text-[10px] text-slate-400">Mode: </span>
+                                <span id="gym-title-display" class="text-[10px] text-indigo-400 font-bold">Peregangan Statis</span>
+                            </div>
+                        </div>
+
+                        <!-- Keterangan Gerak -->
+                        <div class="w-full bg-slate-900/60 p-3 rounded-xl border border-slate-800/80 text-center">
+                            <p id="gym-desc" class="text-xs text-slate-300">
+                                "Gerakan merenggangkan tubuh bagian atas dengan meluruskan tangan ke kanan dan ke kiri secara konstan. Menghasilkan fleksibilitas maksimal pada otot belikat."
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- TAB 5: KUIS INTERAKTIF -->
+            <section id="tab-kuis" class="tab-content h-full p-6 hidden flex flex-col justify-between">
+                
+                <!-- Kuis Screen: Start Screen -->
+                <div id="quiz-start" class="h-full flex flex-col items-center justify-center text-center space-y-4">
+                    <div class="w-16 h-16 bg-indigo-500/10 border border-indigo-500/30 rounded-2xl flex items-center justify-center text-2xl text-indigo-400">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-bold font-header text-white">Uji Pemahaman Materi</h3>
+                        <p class="text-xs text-slate-400 max-w-sm">
+                            Kuis interaktif ini terdiri atas 5 pertanyaan berbasis studi kasus gerak non-lokomotor PJOK Kelas X.
+                        </p>
+                    </div>
+                    <button onclick="startQuiz()" class="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold tracking-wide transition-all shadow-lg shadow-indigo-600/30">
+                        Mulai Kuis Sekarang
+                    </button>
+                </div>
+
+                <!-- Kuis Screen: Play Screen -->
+                <div id="quiz-play" class="h-full hidden grid grid-cols-12 gap-5">
+                    <!-- Left: Questions Area -->
+                    <div class="col-span-8 flex flex-col justify-between h-full">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span id="quiz-progress" class="text-[10px] bg-indigo-500/10 border border-indigo-500/30 px-2.5 py-1 rounded-full text-indigo-300 font-semibold">
+                                    Pertanyaan 1 dari 5
+                                </span>
+                                <span class="text-xs font-bold text-slate-400"><i class="fa-regular fa-clock mr-1"></i> Waktu Berjalan</span>
+                            </div>
+
+                            <h4 id="quiz-question-text" class="text-sm md:text-base font-bold text-white leading-relaxed">
+                                Manakah di bawah ini yang merupakan contoh paling representatif dari gerakan non-lokomotor dalam cabang olahraga pencak silat?
+                            </h4>
+
+                            <!-- Answer Options -->
+                            <div class="grid grid-cols-1 gap-2.5 pt-2">
+                                <button onclick="selectOption(0)" id="opt-0" class="quiz-opt-btn text-left p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 hover:bg-slate-800 transition-all flex items-center justify-between">
+                                    <span id="opt-text-0">Mengejar lawan di area matras pertandingan</span>
+                                    <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] text-slate-500">A</span>
+                                </button>
+                                <button onclick="selectOption(1)" id="opt-1" class="quiz-opt-btn text-left p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 hover:bg-slate-800 transition-all flex items-center justify-between">
+                                    <span id="opt-text-1">Melakukan elakan atas di tempat untuk menghindari serangan lawan</span>
+                                    <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] text-slate-500">B</span>
+                                </button>
+                                <button onclick="selectOption(2)" id="opt-2" class="quiz-opt-btn text-left p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 hover:bg-slate-800 transition-all flex items-center justify-between">
+                                    <span id="opt-text-2">Melakukan serangan balik dengan tendangan sabit sambil melangkah</span>
+                                    <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] text-slate-500">C</span>
+                                </button>
+                                <button onclick="selectOption(3)" id="opt-3" class="quiz-opt-btn text-left p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 hover:bg-slate-800 transition-all flex items-center justify-between">
+                                    <span id="opt-text-3">Lari berputar mengitari pelatih saat pemanasan</span>
+                                    <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] text-slate-500">D</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Feedback Box (Hidden by default, shown after submitting) -->
+                        <div id="quiz-feedback" class="hidden p-3 rounded-xl border flex items-center gap-2.5 transition-all">
+                            <span id="feedback-icon" class="text-lg"></span>
+                            <div>
+                                <h6 id="feedback-title" class="text-xs font-bold"></h6>
+                                <p id="feedback-desc" class="text-[10px] mt-0.5"></p>
+                            </div>
+                        </div>
+
+                        <!-- Navigation -->
+                        <div class="flex justify-between items-center border-t border-slate-800 pt-3">
+                            <span class="text-[10px] text-slate-500">Sistem Penilaian Otomatis</span>
+                            <button id="btn-next-question" onclick="nextQuestion()" class="px-5 py-2 bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold rounded-lg transition-all flex items-center gap-1.5" disabled>
+                                Lanjut <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Info & Status -->
+                    <div class="col-span-4 bg-slate-950/40 p-4 rounded-2xl border border-slate-800 flex flex-col justify-between">
+                        <div class="space-y-3">
+                            <h5 class="text-xs font-bold text-slate-400 uppercase tracking-widest">Informasi Penilaian</h5>
+                            <div class="space-y-2">
+                                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
+                                    <span class="text-[11px] text-slate-400">Total Soal</span>
+                                    <span class="text-xs font-bold text-white">5 Butir</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
+                                    <span class="text-[11px] text-slate-400">Poin Per Soal</span>
+                                    <span class="text-xs font-bold text-indigo-400">20 Poin</span>
+                                </div>
+                                <div class="bg-slate-900/60 p-2.5 rounded-xl border border-slate-800 flex justify-between items-center">
+                                    <span class="text-[11px] text-slate-400">Batas Kelulusan</span>
+                                    <span class="text-xs font-bold text-emerald-400">75 Poin</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-indigo-950/20 p-3 rounded-xl border border-indigo-500/10">
+                            <h6 class="text-[10px] font-bold text-indigo-300">Tips Kuis:</h6>
+                            <p class="text-[10px] text-slate-400 mt-1 leading-relaxed">
+                                Cermati kata kunci pada setiap pertanyaan. Ingat, gerakan non-lokomotor **TIDAK** melibatkan perpindahan posisi tubuh di lantai.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kuis Screen: Result Screen -->
+                <div id="quiz-result" class="h-full hidden flex flex-col items-center justify-center text-center space-y-4">
+                    <div id="result-badge-container" class="w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-lg">
+                        🏆
+                    </div>
+                    <div class="space-y-1">
+                        <h3 class="text-xl font-bold font-header text-white">Kuis Selesai!</h3>
+                        <p id="result-score-text" class="text-3xl font-extrabold text-indigo-400 font-header">Skor Anda: 100 / 100</p>
+                        <p id="result-message" class="text-xs text-slate-400 max-w-sm mt-1">
+                            Luar biasa! Anda telah memahami konsep gerak non-lokomotor PJOK Kelas X dengan sangat baik.
+                        </p>
+                    </div>
+                    <div class="flex gap-3">
+                        <button onclick="restartQuiz()" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl text-xs font-bold transition-all">
+                            Coba Lagi
+                        </button>
+                        <button onclick="switchTab('materi')" class="px-5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-xl text-xs font-bold transition-all border border-slate-700">
+                            Kembali Ke Materi
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+        </main>
+
+        <!-- FOOTER BAR (Rasio 16:9 - Menjaga Desain Tetap Bersih & Ringkas) -->
+        <footer class="h-10 border-t border-slate-800 px-6 flex items-center justify-between bg-slate-950/80 text-[10px] text-slate-400 z-10">
+            <div class="flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                <span>Status Sistem: Siap Belajar</span>
+            </div>
+            <div>
+                <span>© 2026 SMAN 1 Kalukku. All Rights Reserved.</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <span class="hover:text-indigo-400 cursor-pointer"><i class="fa-brands fa-youtube"></i> PJOK Channel</span>
+                <span class="hover:text-indigo-400 cursor-pointer"><i class="fa-solid fa-globe"></i> Website Sekolah</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC FOR INTERACTIONS -->
+    <script>
+        // Data Bank Kuis (5 Soal Berkualitas)
+        const quizData = [
+            {
+                q: "Manakah di bawah ini yang merupakan contoh paling representatif dari gerakan non-lokomotor dalam cabang olahraga pencak silat?",
+                o: [
+                    "Mengejar lawan di area matras pertandingan",
+                    "Melakukan elakan atas di tempat untuk menghindari serangan lawan",
+                    "Melakukan serangan balik dengan tendangan sabit sambil melangkah maju",
+                    "Lari berputar mengitari pelatih saat pemanasan"
+                ],
+                a: 1, // Indeks B
+                f: "Benar! Melakukan elakan atas di tempat adalah gerak non-lokomotor karena kaki tetap bertumpu kokoh pada posisi semula tanpa berpindah posisi utama."
+            },
+            {
+                q: "Mengapa gerakan meregangkan badan (stretching) sebelum olahraga berat masuk ke dalam kategori keterampilan gerak non-lokomotor?",
+                o: [
+                    "Karena otot berkontraksi namun tidak ada perpindahan posisi tubuh secara keseluruhan",
+                    "Karena gerakan tersebut wajib dilakukan di dalam ruangan olahraga tertutup",
+                    "Karena intensitas detak jantung tidak meningkat pesat saat meregangkan badan",
+                    "Karena gerakan peregangan hanya ditujukan untuk atlet profesional saja"
+                ],
+                a: 0, // Indeks A
+                f: "Benar! Gerakan peregangan meregangkan sendi dan mengontraksikan otot namun tubuh tidak bergeser posisi di atas lantai."
+            },
+            {
+                q: "Pada gerakan meliukkan tubuh ke samping kanan dan kiri, persendian manakah yang bertindak sebagai poros utama gerak non-lokomotor tersebut?",
+                o: [
+                    "Persendian lutut (femorotibial)",
+                    "Persendian pergelangan tangan (radiocarpal)",
+                    "Persendian tulang belakang / pinggul (intervertebral)",
+                    "Persendian siku tangan (humeroulnar)"
+                ],
+                a: 2, // Indeks C
+                f: "Benar! Sendi tulang belakang dan pinggul menjadi poros pergerakan utama ketika tubuh meliuk tanpa memindahkan kaki."
+            },
+            {
+                q: "Seorang siswa melakukan gerakan berdiri dengan satu kaki sementara kaki lainnya ditekuk ke belakang selama 30 detik. Komponen kebugaran apa yang dilatih dalam aktivitas non-lokomotor statis ini?",
+                o: [
+                    "Kecepatan reaksi motorik",
+                    "Keseimbangan statik tubuh",
+                    "Daya ledak otot tungkai bawah",
+                    "Kapasitas kardiorespiratori paru-paru"
+                ],
+                a: 1, // Indeks B
+                f: "Benar! Berdiri dengan satu kaki melatih keseimbangan statis, yaitu kemampuan mempertahankan posisi tubuh stabil tanpa bergeser."
+            },
+            {
+                q: "Berikut ini yang BUKAN merupakan implikasi buruk jika seorang atlet mengabaikan penguasaan teknik dasar gerak non-lokomotor yang benar adalah...",
+                o: [
+                    "Risiko cedera otot/sendi meningkat saat melakukan gerakan eksplosif",
+                    "Efisiensi penggunaan energi tubuh menjadi menurun",
+                    "Stabilitas pertahanan tubuh menjadi lebih mudah goyah",
+                    "Kecepatan lari sprinthasil latihan akan otomatis menjadi lambat"
+                ],
+                a: 3, // Indeks D
+                f: "Benar! Kecepatan lari sprint dipengaruhi langsung oleh daya ledak otot lokomotor, bukan akibat langsung dari gerak non-lokomotor dasar."
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let selectedOptionIdx = null;
+
+        // Tab Switcher Logic
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.add('hidden');
+            });
+
+            // Deactivate all navigation buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('text-white', 'glass-active');
+                btn.classList.add('text-slate-400');
+            });
+
+            // Show current tab
+            const targetTab = document.getElementById(`tab-${tabId}`);
+            if (targetTab) {
+                targetTab.classList.remove('hidden');
+            }
+
+            // Activate current button
+            const targetBtn = document.getElementById(`btn-${tabId}`);
+            if (targetBtn) {
+                targetBtn.classList.remove('text-slate-400');
+                targetBtn.classList.add('text-white', 'glass-active');
+            }
+
+            // Reset SVG animation if switching to Virtual Gym
+            if (tabId === 'virtualgym') {
+                playGym('stretch');
+            }
+        }
+
+        // Sub Materi Navigation Logic (Inside Materi Tab)
+        function showSubMateri(subId) {
+            // Hide all sub contents
+            document.querySelectorAll('.materi-detail-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Deactivate all sub buttons
+            document.querySelectorAll('.sub-materi-btn').forEach(btn => {
+                btn.classList.remove('glass-active');
+                btn.classList.add('hover:bg-slate-900');
+            });
+
+            // Show chosen sub content
+            document.getElementById(`content-${subId}`).classList.remove('hidden');
+            // Active current sub button
+            document.getElementById(`sub-${subId}`).classList.add('glass-active');
+            document.getElementById(`sub-${subId}`).classList.remove('hover:bg-slate-900');
+        }
+
+        // Virtual Gym Simulator Logic
+        function playGym(type) {
+            // Reset button states
+            document.querySelectorAll('.gym-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'border-indigo-500/50');
+                btn.classList.add('bg-slate-900/40');
+            });
+
+            // Select elements
+            const activeBtn = document.getElementById(`gym-${type}`);
+            const titleDisplay = document.getElementById('gym-title-display');
+            const descDisplay = document.getElementById('gym-desc');
+            const calDisplay = document.getElementById('gym-cal');
+            const riskDisplay = document.getElementById('gym-risk');
+
+            // SVG Bones Elements
+            const boneHead = document.getElementById('bone-head');
+            const boneSpine = document.getElementById('bone-spine');
+            const boneArmL = document.getElementById('bone-arm-l');
+            const boneArmR = document.getElementById('bone-arm-r');
+            const boneLegL = document.getElementById('bone-leg-l');
+            const boneLegR = document.getElementById('bone-leg-r');
+
+            // Apply selected styling
+            activeBtn.classList.remove('bg-slate-900/40');
+            activeBtn.classList.add('bg-slate-900', 'border-indigo-500/50');
+
+            // Reset inline styles / animations first
+            boneHead.style.transform = 'none';
+            boneSpine.style.transform = 'none';
+            boneArmL.style.transform = 'none';
+            boneArmR.style.transform = 'none';
+            boneLegL.style.transform = 'none';
+            boneLegR.style.transform = 'none';
+
+            // Clear class lists
+            boneHead.className.baseVal = "";
+            boneSpine.className.baseVal = "";
+            boneArmL.className.baseVal = "";
+            boneArmR.className.baseVal = "";
+            boneLegL.className.baseVal = "";
+            boneLegR.className.baseVal = "";
+
+            if (type === 'stretch') {
+                titleDisplay.innerText = "Peregangan Statis";
+                descDisplay.innerText = "Gerakan merenggangkan lengan ke kanan dan ke kiri secara maksimal guna menguji Range Of Motion (ROM) sendi bahu tanpa menggeser pondasi telapak kaki.";
+                calDisplay.innerText = "8 kkal / menit";
+                riskDisplay.innerText = "Sangat Rendah";
+                riskDisplay.className = "text-xs font-bold text-emerald-400";
+
+                // CSS Animate Arms to go up & down slightly
+                boneArmL.animate([
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 85px' },
+                    { transform: 'rotate(-25deg)', transformOrigin: '100px 85px' },
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 85px' }
+                ], { duration: 2500, iterations: Infinity });
+
+                boneArmR.animate([
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 85px' },
+                    { transform: 'rotate(25deg)', transformOrigin: '100px 85px' },
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 85px' }
+                ], { duration: 2500, iterations: Infinity });
+
+            } else if (type === 'twist') {
+                titleDisplay.innerText = "Memutar Lengan & Pinggul";
+                descDisplay.innerText = "Memutar lengan membentuk lingkaran penuh searah jarum jam secara berulang dengan posisi punggung tegak serta tumpuan otot perut yang kuat.";
+                calDisplay.innerText = "15 kkal / menit";
+                riskDisplay.innerText = "Rendah";
+                riskDisplay.className = "text-xs font-bold text-teal-400";
+
+                // Rotasi lengan memutar penuh
+                boneArmL.animate([
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 85px' },
+                    { transform: 'rotate(-360deg)', transformOrigin: '100px 85px' }
+                ], { duration: 3000, iterations: Infinity });
+
+                boneArmR.animate([
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 85px' },
+                    { transform: 'rotate(360deg)', transformOrigin: '100px 85px' }
+                ], { duration: 3000, iterations: Infinity });
+
+            } else if (type === 'balance') {
+                titleDisplay.innerText = "Keseimbangan Statis";
+                descDisplay.innerText = "Berdiri menggunakan satu kaki (misal kaki kiri) dan melipat kaki kanan ke atas-belakang serta merentangkan tangan guna menyelaraskan titik berat tubuh.";
+                calDisplay.innerText = "11 kkal / menit";
+                riskDisplay.innerText = "Sedang (Butuh Fokus)";
+                riskDisplay.className = "text-xs font-bold text-amber-400";
+
+                // Angkat satu kaki (misal kaki kanan terlipat)
+                boneLegR.animate([
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 120px' },
+                    { transform: 'rotate(-40deg) translateY(-10px)', transformOrigin: '100px 120px' },
+                    { transform: 'rotate(0deg)', transformOrigin: '100px 120px' }
+                ], { duration: 4000, iterations: Infinity });
+
+                // Menyeimbangkan kepala bergoyang sedikit
+                boneHead.animate([
+                    { transform: 'translateX(0px)' },
+                    { transform: 'translateX(2px)' },
+                    { transform: 'translateX(-2px)' },
+                    { transform: 'translateX(0px)' }
+                ], { duration: 2000, iterations: Infinity });
+            }
+        }
+
+        // Quiz Logic
+        function startQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            selectedOptionIdx = null;
+
+            document.getElementById('quiz-start').classList.add('hidden');
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-play').classList.remove('hidden');
+
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            selectedOptionIdx = null;
+            document.getElementById('quiz-feedback').classList.add('hidden');
+            document.getElementById('btn-next-question').setAttribute('disabled', 'true');
+
+            // Reset options style
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.className = "quiz-opt-btn text-left p-3.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-slate-300 hover:bg-slate-800 transition-all flex items-center justify-between";
+                btn.removeAttribute('disabled');
+            });
+
+            const currentQ = quizData[currentQuestionIdx];
+            document.getElementById('quiz-progress').innerText = `Pertanyaan ${currentQuestionIdx + 1} dari ${quizData.length}`;
+            document.getElementById('quiz-question-text').innerText = currentQ.q;
+            
+            // Set option text
+            for (let i = 0; i < 4; i++) {
+                document.getElementById(`opt-text-${i}`).innerText = currentQ.o[i];
+            }
+        }
+
+        function selectOption(idx) {
+            if (selectedOptionIdx !== null) return; // cannot select twice
+            selectedOptionIdx = idx;
+
+            const currentQ = quizData[currentQuestionIdx];
+            const isCorrect = idx === currentQ.a;
+
+            if (isCorrect) {
+                score += 20;
+                document.getElementById(`opt-${idx}`).className = "quiz-opt-btn text-left p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200 transition-all flex items-center justify-between";
+                showFeedback(true, "Jawaban Anda Benar!", currentQ.f);
+            } else {
+                document.getElementById(`opt-${idx}`).className = "quiz-opt-btn text-left p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/40 text-xs text-rose-200 transition-all flex items-center justify-between";
+                // Highlighting correct answer in green
+                document.getElementById(`opt-${currentQ.a}`).className = "quiz-opt-btn text-left p-3.5 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-xs text-emerald-200 transition-all flex items-center justify-between";
+                showFeedback(false, "Jawaban Kurang Tepat", currentQ.f);
+            }
+
+            // Disable all option buttons
+            document.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+                btn.setAttribute('disabled', 'true');
+            });
+
+            // Enable next button
+            document.getElementById('btn-next-question').removeAttribute('disabled');
+        }
+
+        function showFeedback(isCorrect, title, desc) {
+            const feedbackBox = document.getElementById('quiz-feedback');
+            const fIcon = document.getElementById('feedback-icon');
+            const fTitle = document.getElementById('feedback-title');
+            const fDesc = document.getElementById('feedback-desc');
+
+            feedbackBox.classList.remove('hidden');
+            if (isCorrect) {
+                feedbackBox.className = "p-3 rounded-xl border bg-emerald-950/20 border-emerald-500/30 flex items-center gap-2.5 transition-all text-emerald-300";
+                fIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+            } else {
+                feedbackBox.className = "p-3 rounded-xl border bg-rose-950/20 border-rose-500/30 flex items-center gap-2.5 transition-all text-rose-300";
+                fIcon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+            }
+
+            fTitle.innerText = title;
+            fDesc.innerText = desc;
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if (currentQuestionIdx < quizData.length) {
+                loadQuestion();
+            } else {
+                showResults();
+            }
+        }
+
+        function showResults() {
+            document.getElementById('quiz-play').classList.add('hidden');
+            
+            const resultScreen = document.getElementById('quiz-result');
+            resultScreen.classList.remove('hidden');
+
+            const scoreText = document.getElementById('result-score-text');
+            const msgText = document.getElementById('result-message');
+            const badge = document.getElementById('result-badge-container');
+
+            scoreText.innerText = `Skor Anda: ${score} / 100`;
+
+            if (score >= 80) {
+                badge.innerText = "🏆";
+                badge.className = "w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-lg bg-indigo-500/20 text-indigo-400 border border-indigo-500/40 animate-bounce";
+                msgText.innerText = "Sangat Bagus! Anda menguasai seluruh materi gerak non-lokomotor PJOK Kelas X dengan sangat baik.";
+            } else if (score >= 60) {
+                badge.innerText = "🥈";
+                badge.className = "w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-lg bg-teal-500/20 text-teal-400 border border-teal-500/40";
+                msgText.innerText = "Selamat, Anda Lulus! Tinjau kembali beberapa pertanyaan untuk menyempurnakan pemahaman Anda.";
+            } else {
+                badge.innerText = "📚";
+                badge.className = "w-20 h-20 rounded-full flex items-center justify-center text-3xl shadow-lg bg-rose-500/20 text-rose-400 border border-rose-500/40";
+                msgText.innerText = "Jangan berkecil hati! Silakan baca kembali bagian materi dan coba kuis ini sekali lagi.";
+            }
+        }
+
+        function restartQuiz() {
+            startQuiz();
+        }
+
+        // Initial setup on window load
+        window.onload = function() {
+            playGym('stretch');
+        };
+    </script>
+</body>
+</html>
